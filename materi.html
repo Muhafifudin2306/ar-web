@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoFashion AR — Materi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --clr-bg: #0a0a0f;
+      --clr-surface: #12121a;
+      --clr-surface2: #1a1a26;
+      --clr-border: #2a2a3e;
+      --clr-accent: #c8ff3e;
+      --clr-accent2: #ff6b6b;
+      --clr-accent3: #7c6fff;
+      --clr-text: #f0f0f5;
+      --clr-text-dim: #8888a8;
+      --clr-translasi: #c8ff3e;
+      --clr-rotasi: #ff6b6b;
+      --clr-refleksi: #7c6fff;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.6;
+    }
+
+    /* HEADER */
+    .app-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 0 2rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 800;
+      letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: inherit;
+    }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--clr-accent); }
+    .logo span { color: var(--clr-accent); }
+    .nav-tabs {
+      display: flex; gap: 4px; background: var(--clr-surface);
+      padding: 4px; border-radius: var(--radius); border: 1px solid var(--clr-border);
+    }
+    .nav-tab {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 6px 14px; border-radius: 8px; border: none;
+      background: transparent; color: var(--clr-text-dim); cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .nav-tab:hover { color: var(--clr-text); background: var(--clr-surface2); }
+    .nav-tab.active { background: var(--clr-accent); color: #000; }
+    .nav-tab.disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+
+    /* SECTION HEADER */
+    .section-header {
+      padding: 2rem 2rem 0;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-text-dim);
+      background: none; border: 1px solid var(--clr-border); border-radius: 8px;
+      padding: 6px 14px; cursor: pointer; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-back:hover { color: var(--clr-text); border-color: var(--clr-text-dim); }
+    .section-title {
+      font-family: var(--font-display); font-size: 1.8rem;
+      font-weight: 800; letter-spacing: -0.03em;
+    }
+    .section-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase;
+      letter-spacing: 0.1em; padding: 4px 10px; border-radius: 6px; border: 1px solid;
+    }
+    .tag-materi { color: var(--clr-accent); border-color: rgba(200,255,62,0.3); background: rgba(200,255,62,0.08); }
+
+    /* MATERI CONTENT */
+    .materi-content {
+      padding: 2rem; max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .materi-intro {
+      background: var(--clr-surface); border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg); padding: 2rem; margin: 2rem 0;
+      position: relative; overflow: hidden;
+    }
+    .materi-intro::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent3), var(--clr-accent2));
+    }
+    .materi-intro p { color: var(--clr-text-dim); line-height: 1.8; font-size: 0.95rem; }
+    .materi-intro strong { color: var(--clr-text); }
+
+    .transform-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin: 2rem 0;
+    }
+    .transform-card {
+      background: var(--clr-surface); border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .transform-card:hover { transform: translateY(-4px); }
+    .transform-card.translasi:hover { box-shadow: 0 16px 40px rgba(200,255,62,0.1); }
+    .transform-card.rotasi:hover { box-shadow: 0 16px 40px rgba(255,107,107,0.1); }
+    .transform-card.refleksi:hover { box-shadow: 0 16px 40px rgba(124,111,255,0.1); }
+
+    .tc-header {
+      padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--clr-border);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .tc-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .translasi .tc-icon { background: rgba(200,255,62,0.12); }
+    .rotasi .tc-icon { background: rgba(255,107,107,0.12); }
+    .refleksi .tc-icon { background: rgba(124,111,255,0.12); }
+    .tc-meta { flex: 1; }
+    .tc-num { font-family: var(--font-mono); font-size: 0.65rem; color: var(--clr-text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+    .tc-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+    .translasi .tc-name { color: var(--clr-translasi); }
+    .rotasi .tc-name { color: var(--clr-rotasi); }
+    .refleksi .tc-name { color: var(--clr-refleksi); }
+
+    .tc-body { padding: 1.5rem; }
+    .tc-def { font-size: 0.9rem; color: var(--clr-text-dim); line-height: 1.7; margin-bottom: 1.2rem; }
+    .tc-formula {
+      background: var(--clr-bg); border: 1px solid var(--clr-border);
+      border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+    }
+    .tc-formula-label {
+      font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--clr-text-dim); margin-bottom: 0.5rem;
+    }
+    .tc-formula-text { font-family: var(--font-mono); font-size: 0.85rem; color: var(--clr-text); line-height: 1.6; }
+    .translasi .tc-formula-text { color: var(--clr-translasi); }
+    .rotasi .tc-formula-text { color: var(--clr-rotasi); }
+    .refleksi .tc-formula-text { color: var(--clr-refleksi); }
+
+    .tc-visual {
+      width: 100%; height: 200px; background: var(--clr-bg);
+      border-radius: var(--radius); overflow: hidden; position: relative;
+    }
+    .tc-visual svg { width: 100%; height: 100%; }
+
+    .tc-fashion-context {
+      margin-top: 1.2rem; padding: 0.8rem 1rem;
+      background: rgba(255,255,255,0.03); border-left: 3px solid;
+      border-radius: 0 8px 8px 0; font-size: 0.82rem;
+      color: var(--clr-text-dim); line-height: 1.6;
+    }
+    .translasi .tc-fashion-context { border-color: var(--clr-translasi); }
+    .rotasi .tc-fashion-context { border-color: var(--clr-rotasi); }
+    .refleksi .tc-fashion-context { border-color: var(--clr-refleksi); }
+    .tc-fashion-context strong {
+      display: block; font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.08em; font-family: var(--font-mono); margin-bottom: 0.3rem;
+    }
+    .translasi .tc-fashion-context strong { color: var(--clr-translasi); }
+    .rotasi .tc-fashion-context strong { color: var(--clr-rotasi); }
+    .refleksi .tc-fashion-context strong { color: var(--clr-refleksi); }
+
+    /* COMPARISON TABLE */
+    .comparison-section { margin: 2rem 0; }
+    .comparison-title {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 700; margin-bottom: 1rem; color: var(--clr-text);
+    }
+    .comparison-table-wrap {
+      overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--clr-border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--clr-surface2); padding: 1rem 1.2rem; text-align: left;
+      font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--clr-text-dim); border-bottom: 1px solid var(--clr-border);
+    }
+    td {
+      padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--clr-border);
+      color: var(--clr-text-dim); line-height: 1.5;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    td:first-child { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+    tr:nth-child(1) td:first-child { color: var(--clr-translasi); }
+    tr:nth-child(2) td:first-child { color: var(--clr-rotasi); }
+    tr:nth-child(3) td:first-child { color: var(--clr-refleksi); }
+
+    /* NEXT PAGE BUTTON */
+    .next-page-bar {
+      display: flex; justify-content: center; align-items: center;
+      gap: 1rem; padding: 2rem 0 3rem;
+    }
+    .btn-next {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--clr-accent3); color: #fff; border: none;
+      border-radius: var(--radius); padding: 0.85rem 2rem;
+      font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; letter-spacing: -0.01em;
+    }
+    .btn-next:hover { background: #9b8fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,111,255,0.3); }
+
+    @media (max-width: 600px) {
+      .app-header { padding: 0 1rem; }
+      .nav-tab { padding: 5px 10px; font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <a class="logo" href="index.html">
+    <div class="logo-dot"></div>
+    Geo<span>Fashion</span> AR
+  </a>
+  <nav class="nav-tabs">
+    <a class="nav-tab" href="index.html">Home</a>
+    <a class="nav-tab active" href="materi.html">Materi</a>
+    <a class="nav-tab" href="tutorial.html">Tutorial</a>
+    <span class="nav-tab disabled" title="Tersedia di pertemuan berikutnya">Praktik</span>
+  </nav>
+</header>
+
+<div class="section-header">
+  <a class="btn-back" href="index.html">← Kembali</a>
+  <h1 class="section-title">Materi</h1>
+  <span class="section-tag tag-materi">Pertemuan 1</span>
+</div>
+
+<div class="materi-content">
+  <div class="materi-intro">
+    <p>
+      <strong>Transformasi geometri</strong> adalah operasi matematika yang memindahkan atau mengubah posisi, ukuran, atau orientasi suatu bangun datar di bidang koordinat.
+      Dalam desain <strong>sustainable fashion</strong>, transformasi digunakan untuk menciptakan pola kain, motif, dan konstruksi garmen secara efisien — meminimalkan limbah dan memaksimalkan kreativitas.
+    </p>
+  </div>
+
+  <div class="transform-cards">
+
+    <!-- TRANSLASI -->
+    <div class="transform-card translasi">
+      <div class="tc-header">
+        <div class="tc-icon">↗️</div>
+        <div class="tc-meta">
+          <div class="tc-num">01 / Transformasi</div>
+          <div class="tc-name">Translasi</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-def">
+          Translasi adalah perpindahan setiap titik suatu bangun ke arah yang sama dengan jarak yang sama,
+          tanpa mengubah bentuk, ukuran, maupun orientasinya. Bayangkan seperti menggeser pola tanpa memutar atau membaliknya.
+        </p>
+        <div class="tc-formula">
+          <div class="tc-formula-label">Rumus</div>
+          <div class="tc-formula-text">
+            T(a, b) : (x, y) → (x + a, y + b)<br>
+            <span style="color:var(--clr-text-dim); font-size:0.75rem;">a = pergeseran horizontal, b = vertikal</span>
+          </div>
+        </div>
+        <div class="tc-visual" id="visual-translasi"></div>
+        <div class="tc-fashion-context">
+          <strong>🧵 Konteks Fashion</strong>
+          Translasi digunakan saat mengulangi motif batik atau bordir di sepanjang kain — setiap motif digeser secara seragam untuk menciptakan pola yang konsisten dan estetis.
+        </div>
+      </div>
+    </div>
+
+    <!-- ROTASI -->
+    <div class="transform-card rotasi">
+      <div class="tc-header">
+        <div class="tc-icon">🔄</div>
+        <div class="tc-meta">
+          <div class="tc-num">02 / Transformasi</div>
+          <div class="tc-name">Rotasi</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-def">
+          Rotasi adalah perputaran setiap titik suatu bangun mengelilingi suatu titik pusat sebesar sudut tertentu.
+          Rotasi tidak mengubah bentuk dan ukuran, namun mengubah orientasi objek.
+        </p>
+        <div class="tc-formula">
+          <div class="tc-formula-label">Rumus (pusat O)</div>
+          <div class="tc-formula-text">
+            R(θ) : (x, y) →<br>
+            (x cos θ − y sin θ, x sin θ + y cos θ)<br>
+            <span style="color:var(--clr-text-dim); font-size:0.75rem;">θ = sudut rotasi (°)</span>
+          </div>
+        </div>
+        <div class="tc-visual" id="visual-rotasi"></div>
+        <div class="tc-fashion-context">
+          <strong>🧵 Konteks Fashion</strong>
+          Rotasi digunakan dalam konstruksi pola pakaian seperti kerah, saku, atau lengan — desainer memutar pola untuk menciptakan variasi simetris yang menarik dan menghemat penggunaan kain.
+        </div>
+      </div>
+    </div>
+
+    <!-- REFLEKSI -->
+    <div class="transform-card refleksi">
+      <div class="tc-header">
+        <div class="tc-icon">🪞</div>
+        <div class="tc-meta">
+          <div class="tc-num">03 / Transformasi</div>
+          <div class="tc-name">Refleksi</div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="tc-def">
+          Refleksi adalah pencerminan setiap titik suatu bangun terhadap suatu garis (sumbu cermin),
+          sehingga setiap titik memiliki jarak yang sama dari sumbu tersebut.
+        </p>
+        <div class="tc-formula">
+          <div class="tc-formula-label">Rumus</div>
+          <div class="tc-formula-text">
+            Sumbu-x : (x, y) → (x, −y)<br>
+            Sumbu-y : (x, y) → (−x, y)<br>
+            y = x : (x, y) → (y, x)
+          </div>
+        </div>
+        <div class="tc-visual" id="visual-refleksi"></div>
+        <div class="tc-fashion-context">
+          <strong>🧵 Konteks Fashion</strong>
+          Refleksi adalah dasar simetri dalam desain garmen — bagian kiri dan kanan pakaian dibuat dengan mencerminkan pola. Ini menghemat waktu desain dan menghasilkan tampilan yang harmonis.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="comparison-section">
+    <div class="comparison-title">Perbandingan Transformasi</div>
+    <div class="comparison-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis</th>
+            <th>Operasi</th>
+            <th>Ukuran Berubah?</th>
+            <th>Orientasi Berubah?</th>
+            <th>Invariannya</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Translasi</td>
+            <td>Geser (a, b)</td>
+            <td>Tidak</td>
+            <td>Tidak</td>
+            <td>Bentuk, ukuran, orientasi</td>
+          </tr>
+          <tr>
+            <td>Rotasi</td>
+            <td>Putar θ°</td>
+            <td>Tidak</td>
+            <td>Ya (berputar)</td>
+            <td>Bentuk, ukuran</td>
+          </tr>
+          <tr>
+            <td>Refleksi</td>
+            <td>Cermin terhadap sumbu</td>
+            <td>Tidak</td>
+            <td>Ya (terbalik)</td>
+            <td>Bentuk, ukuran, jarak ke sumbu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- NEXT PAGE -->
+  <div class="next-page-bar">
+    <a class="btn-next" href="tutorial.html">
+      Lanjut ke Tutorial ✋ →
+    </a>
+  </div>
+
+</div>
+
+<script>
+  function drawTranslasiAnim() {
+    document.getElementById('visual-translasi').innerHTML = `
+      <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .shape-orig { fill: none; stroke: #c8ff3e; stroke-width: 2; opacity: 0.4; }
+            .shape-moved { fill: none; stroke: #c8ff3e; stroke-width: 2.5; }
+            .arrow-line { stroke: #c8ff3e; stroke-width: 1.5; stroke-dasharray: 5,3; opacity: 0.6; }
+            .grid { stroke: #2a2a3e; stroke-width: 0.5; }
+            .tshirt { animation: slide-right 2.5s ease-in-out infinite; }
+          </style>
+          <style>@keyframes slide-right { 0%,100%{transform:translateX(0)} 50%{transform:translateX(60px)} }</style>
+        </defs>
+        <line class="grid" x1="140" y1="10" x2="140" y2="190"/>
+        <line class="grid" x1="10" y1="100" x2="270" y2="100"/>
+        <g transform="translate(50,60)">
+          <path class="shape-orig" d="M20,0 L40,0 L50,15 L60,0 L80,0 L80,10 L70,20 L70,70 L10,70 L10,20 L0,10 Z"/>
+        </g>
+        <g class="tshirt" transform="translate(50,60)">
+          <path class="shape-moved" d="M20,0 L40,0 L50,15 L60,0 L80,0 L80,10 L70,20 L70,70 L10,70 L10,20 L0,10 Z"/>
+        </g>
+        <g class="tshirt">
+          <line class="arrow-line" x1="130" y1="95" x2="160" y2="95"/>
+          <polygon fill="#c8ff3e" opacity="0.6" points="160,91 168,95 160,99"/>
+        </g>
+        <text x="140" y="185" text-anchor="middle" fill="#c8ff3e" font-family="'Space Mono',monospace" font-size="9" opacity="0.8">T(60, 0) — geser 60 unit ke kanan</text>
+      </svg>`;
+  }
+
+  function drawRotasiAnim() {
+    document.getElementById('visual-rotasi').innerHTML = `
+      <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .r-orig { fill: none; stroke: #ff6b6b; stroke-width: 2; opacity: 0.35; }
+            .r-shape { fill: none; stroke: #ff6b6b; stroke-width: 2.5; animation: rotate-center 3s linear infinite; transform-origin: 140px 100px; }
+            .r-center { fill: #ff6b6b; }
+            .r-arc { fill: none; stroke: #ff6b6b; stroke-width: 1.5; stroke-dasharray: 4,3; opacity: 0.6; }
+          </style>
+          <style>@keyframes rotate-center { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }</style>
+        </defs>
+        <circle class="r-center" cx="140" cy="100" r="4"/>
+        <path class="r-arc" d="M 140 50 A 50 50 0 0 1 190 100"/>
+        <g transform="translate(140,100)">
+          <path class="r-orig" d="M-30,-50 L30,-50 Q50,-30 50,0 L30,40 L-30,40 Q-50,20 -50,-10 Z"/>
+        </g>
+        <g class="r-shape" transform="translate(140,100)">
+          <path d="M-30,-50 L30,-50 Q50,-30 50,0 L30,40 L-30,40 Q-50,20 -50,-10 Z" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+        </g>
+        <text x="140" y="190" text-anchor="middle" fill="#ff6b6b" font-family="'Space Mono',monospace" font-size="9" opacity="0.8">R(45°) — putar 45° per langkah</text>
+      </svg>`;
+  }
+
+  function drawRefleksiAnim() {
+    document.getElementById('visual-refleksi').innerHTML = `
+      <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .ref-axis { stroke: #7c6fff; stroke-width: 2; stroke-dasharray: 6,3; opacity: 0.8; }
+            .ref-orig { fill: none; stroke: #7c6fff; stroke-width: 2.5; opacity: 0.9; }
+            .ref-mirror { fill: none; stroke: #7c6fff; stroke-width: 2.5; opacity: 0.45; animation: fade-mirror 2s ease-in-out infinite; }
+          </style>
+          <style>@keyframes fade-mirror { 0%,100%{opacity:0.2} 50%{opacity:0.7} }</style>
+        </defs>
+        <line class="ref-axis" x1="140" y1="15" x2="140" y2="185"/>
+        <text x="145" y="22" fill="#7c6fff" font-family="'Space Mono',monospace" font-size="8" opacity="0.7">sumbu-y</text>
+        <g transform="translate(60,40)">
+          <path class="ref-orig" d="M30,0 L50,0 L60,20 L70,80 L60,130 L20,130 L10,80 L20,20 Z"/>
+          <path class="ref-orig" d="M25,0 Q40,-10 55,0"/>
+        </g>
+        <g transform="translate(220,40) scale(-1,1)">
+          <path class="ref-mirror" d="M30,0 L50,0 L60,20 L70,80 L60,130 L20,130 L10,80 L20,20 Z"/>
+          <path class="ref-mirror" d="M25,0 Q40,-10 55,0"/>
+        </g>
+        <line stroke="#7c6fff" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.4" x1="90" y1="40" x2="190" y2="40"/>
+        <line stroke="#7c6fff" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.4" x1="120" y1="100" x2="160" y2="100"/>
+        <text x="140" y="192" text-anchor="middle" fill="#7c6fff" font-family="'Space Mono',monospace" font-size="9" opacity="0.8">Refleksi terhadap sumbu-y</text>
+      </svg>`;
+  }
+
+  drawTranslasiAnim();
+  drawRotasiAnim();
+  drawRefleksiAnim();
+</script>
+</body>
+</html>

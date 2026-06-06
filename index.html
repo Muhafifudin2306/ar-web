@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoFashion AR — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+  --clr-bg: #0a0a0f;
+  --clr-surface: #12121a;
+  --clr-surface2: #1a1a26;
+  --clr-border: #2a2a3e;
+  --clr-accent: #c8ff3e;
+  --clr-accent2: #ff6b6b;
+  --clr-accent3: #7c6fff;
+  --clr-text: #f0f0f5;
+  --clr-text-dim: #8888a8;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--clr-bg);
+  color:var(--clr-text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9999;
+  opacity:.6;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.app-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  background:rgba(10,10,15,.92);
+  backdrop-filter:blur(16px);
+
+  border-bottom:1px solid var(--clr-border);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  min-height:64px;
+  padding:0 24px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  font-weight:800;
+}
+
+.logo span{
+  color:var(--clr-accent);
+}
+
+.logo-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--clr-accent);
+}
+
+.nav-tabs{
+  display:flex;
+  gap:4px;
+
+  padding:4px;
+
+  border-radius:12px;
+
+  border:1px solid var(--clr-border);
+
+  background:var(--clr-surface);
+}
+
+.nav-tab{
+  text-decoration:none;
+
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  font-weight:700;
+
+  text-transform:uppercase;
+  letter-spacing:.08em;
+
+  color:var(--clr-text-dim);
+
+  padding:6px 14px;
+
+  border-radius:8px;
+
+  transition:.2s;
+}
+
+.nav-tab:hover{
+  background:var(--clr-surface2);
+  color:var(--clr-text);
+}
+
+.nav-tab.active{
+  background:var(--clr-accent);
+  color:#000;
+}
+
+.nav-tab.disabled{
+  opacity:.35;
+  pointer-events:none;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+  min-height:calc(100vh - 64px);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  position:relative;
+  overflow:hidden;
+
+  padding:2rem;
+}
+
+.home-grid-bg{
+  position:absolute;
+  inset:0;
+
+  background-image:
+      linear-gradient(var(--clr-border) 1px, transparent 1px),
+      linear-gradient(90deg,var(--clr-border) 1px,transparent 1px);
+
+  background-size:60px 60px;
+  opacity:.3;
+}
+
+.home-glow{
+  position:absolute;
+  left:50%;
+  top:50%;
+
+  width:min(600px,90vw);
+  height:min(600px,90vw);
+
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+
+  background:radial-gradient(circle,
+      rgba(200,255,62,.08) 0%,
+      transparent 70%);
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+
+  padding:6px 16px;
+
+  border-radius:100px;
+
+  background:rgba(200,255,62,.1);
+  border:1px solid rgba(200,255,62,.3);
+
+  color:var(--clr-accent);
+
+  font-family:var(--font-mono);
+  font-size:.7rem;
+
+  text-transform:uppercase;
+  letter-spacing:.1em;
+
+  margin-bottom:2rem;
+}
+
+.hero-title{
+  font-family:var(--font-display);
+  font-weight:800;
+  line-height:.95;
+
+  font-size:clamp(2.5rem,8vw,6rem);
+
+  letter-spacing:-.04em;
+
+  margin-bottom:1.5rem;
+}
+
+.hero-title .line1{
+  display:block;
+}
+
+.hero-title .line2{
+  display:block;
+  color:var(--clr-accent);
+}
+
+.hero-title .line3{
+  display:block;
+  font-size:.55em;
+  color:var(--clr-text-dim);
+
+  margin-top:.3em;
+}
+
+.hero-desc{
+  width:min(100%,700px);
+
+  color:var(--clr-text-dim);
+
+  line-height:1.8;
+  font-size:1rem;
+
+  margin-bottom:3rem;
+}
+
+/* ==========================
+   MENU GRID
+========================== */
+
+.hero-menu{
+  width:100%;
+  max-width:1200px;
+
+  display:grid;
+
+  grid-template-columns:
+      repeat(auto-fit,minmax(280px,1fr));
+
+  gap:20px;
+
+  position:relative;
+  z-index:1;
+}
+
+.menu-card{
+  background:var(--clr-surface);
+
+  border:1px solid var(--clr-border);
+
+  border-radius:20px;
+
+  padding:1.8rem;
+
+  text-decoration:none;
+  color:inherit;
+
+  transition:.3s;
+
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  flex-direction:column;
+
+  min-height:230px;
+}
+
+.menu-card:hover{
+  transform:translateY(-8px);
+}
+
+.menu-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:.3s;
+}
+
+.menu-card:hover::before{
+  opacity:1;
+}
+
+.menu-card.materi::before{
+  background:linear-gradient(
+      135deg,
+      rgba(200,255,62,.08),
+      transparent);
+}
+
+.menu-card.tutorial::before{
+  background:linear-gradient(
+      135deg,
+      rgba(124,111,255,.08),
+      transparent);
+}
+
+.menu-card.praktek::before{
+  background:linear-gradient(
+      135deg,
+      rgba(255,107,107,.08),
+      transparent);
+}
+
+.menu-icon{
+  font-size:2rem;
+  margin-bottom:1rem;
+}
+
+.menu-label{
+  font-family:var(--font-mono);
+
+  font-size:.65rem;
+
+  text-transform:uppercase;
+
+  letter-spacing:.12em;
+
+  color:var(--clr-text-dim);
+
+  margin-bottom:.4rem;
+}
+
+.menu-title{
+  font-family:var(--font-display);
+  font-size:1.4rem;
+  font-weight:700;
+
+  margin-bottom:.75rem;
+}
+
+.menu-card.materi .menu-title{
+  color:var(--clr-accent);
+}
+
+.menu-card.tutorial .menu-title{
+  color:var(--clr-accent3);
+}
+
+.menu-card.praktek .menu-title{
+  color:var(--clr-accent2);
+}
+
+.menu-desc{
+  color:var(--clr-text-dim);
+  line-height:1.7;
+}
+
+.menu-arrow{
+  margin-top:auto;
+  padding-top:1.5rem;
+  font-size:1.25rem;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width:768px){
+
+  .app-header{
+    flex-direction:column;
+    gap:10px;
+
+    padding:12px;
+  }
+
+  .nav-tabs{
+    width:100%;
+
+    justify-content:center;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+  }
+
+  .nav-tabs::-webkit-scrollbar{
+    display:none;
+  }
+
+  .hero{
+    min-height:auto;
+    padding:3rem 1rem;
+  }
+
+  .hero-desc{
+    font-size:.95rem;
+  }
+
+  .hero-menu{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ==========================
+   LARGE DESKTOP
+========================== */
+
+@media (min-width:1400px){
+
+  .hero{
+    max-width:1600px;
+    margin:auto;
+  }
+
+  .hero-title{
+    font-size:7rem;
+  }
+
+  .hero-desc{
+    font-size:1.15rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Geo<span>Fashion</span> AR
+  </div>
+  <nav class="nav-tabs">
+    <a class="nav-tab active" href="index.html">Home</a>
+    <a class="nav-tab" href="materi.html">Materi</a>
+    <a class="nav-tab" href="tutorial.html">Tutorial</a>
+    <span class="nav-tab disabled" title="Tersedia di pertemuan berikutnya">Praktik</span>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="home-grid-bg"></div>
+  <div class="home-glow"></div>
+
+  <div class="hero-badge">✦ Augmented Reality · STEAM · Sustainable Fashion</div>
+
+  <h1 class="hero-title">
+    <span class="line1">Transformasi</span>
+    <span class="line2">Geometri</span>
+    <span class="line3">Berbasis Embodied STEAM untuk Vokasi</span>
+  </h1>
+
+  <p class="hero-desc">
+    Pelajari <strong>translasi, rotasi, dan refleksi</strong> melalui pengalaman interaktif berbasis gestur tangan.
+    Hubungkan matematika dengan desain fashion yang berkelanjutan.
+  </p>
+
+  <div class="hero-menu">
+    <a class="menu-card materi" href="materi.html">
+      <span class="menu-icon">📐</span>
+      <div class="menu-label">Pertemuan 1</div>
+      <div class="menu-title">Materi</div>
+      <div class="menu-desc">Konsep dasar transformasi geometri dengan konteks sustainable fashion</div>
+      <div class="menu-arrow">→</div>
+    </a>
+    <a class="menu-card tutorial" href="tutorial.html">
+      <span class="menu-icon">✋</span>
+      <div class="menu-label">Pertemuan 2</div>
+      <div class="menu-title">Tutorial</div>
+      <div class="menu-desc">Praktik pengenalan AR — interaksi gestur tangan dengan geometri</div>
+      <div class="menu-arrow">→</div>
+    </a>
+    <div class="menu-card praktek disabled">
+      <span class="menu-icon">🎨</span>
+      <div class="menu-label">Pertemuan 3</div>
+      <div class="menu-title">Praktik</div>
+      <div class="menu-desc">Praktikum mandiri transformasi geometri pada desain fashion kamu</div>
+      <div class="menu-arrow">→</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
